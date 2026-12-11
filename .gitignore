@@ -1,0 +1,27 @@
+# Virtual Environments
+venv/
+.venv/
+
+# Python Cache Files
+__pycache__/
+*.pyc
+
+# Pytest Cache
+.pytest_cache/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Test Reports
+reports/*
+!reports/.gitkeep
+
+# Screenshots
+screenshots/*
+!screenshots/.gitkeep
+
+# IDE Settings
+.vscode/
+.idea/
