@@ -31,15 +31,20 @@ class ProductsPage(BasePage):
 
     def add_backpack(self):
         self.click(self.BACKPACK)
+        self.wait.until(lambda d: self.cart_count() >= 1)
+
     def remove_backpack(self):
         self.click(self.REMOVE_BACKPACK)
+        self.wait.until(lambda d: self.cart_count() == 0)
 
     def add_bike_light(self):
         self.click(self.BIKE_LIGHT)
+        self.wait.until(lambda d: self.cart_count() >= 2)
 
     def cart_count(self):
         badges = self.driver.find_elements(*self.BADGE)
         return int(badges[0].text) if badges else 0
 
     def open_cart(self):
-        self.click(self.CART)        
+        self.click(self.CART)
+        self.wait.until(lambda d: "cart.html" in d.current_url)
