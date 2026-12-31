@@ -37,6 +37,7 @@ class ProductsPage(BasePage):
 
     def remove_backpack(self):
         self.click(self.REMOVE_BACKPACK)
+        self.wait.until(lambda d: self.cart_count() == 0)
 
     def add_bike_light(self):
         self.click(self.BIKE_LIGHT)
