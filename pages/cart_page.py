@@ -19,9 +19,12 @@ class CartPage(BasePage):
 
     def checkout(self):
         self.click(self.CHECKOUT)
+        self.wait.until(lambda d: "checkout-step-one.html" in d.current_url)
 
     def continue_shopping(self):
         self.click(self.CONTINUE)
+        self.wait.until(lambda d: "inventory.html" in d.current_url)
 
     def remove_backpack(self):
-        self.click(self.REMOVE_BACKPACK)        
+        self.click(self.REMOVE_BACKPACK)
+        self.wait.until(lambda d: self.item_count() == 0)
