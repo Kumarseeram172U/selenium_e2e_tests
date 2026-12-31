@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
 
@@ -13,6 +14,7 @@ class ProductsPage(BasePage):
     BACKPACK = (By.ID,"add-to-cart-sauce-labs-backpack")
     REMOVE_BACKPACK = (By.ID,"remove-sauce-labs-backpack")
     BIKE_LIGHT = (By.ID,"add-to-cart-sauce-labs-bike-light")
+    REMOVE_BIKE_LIGHT = (By.ID,"remove-sauce-labs-bike-light")
 
     CART = (By.CLASS_NAME,"shopping_cart_link")
     BADGE = (By.CLASS_NAME,"shopping_cart_badge")
@@ -31,15 +33,19 @@ class ProductsPage(BasePage):
 
     def add_backpack(self):
         self.click(self.BACKPACK)
+        self.wait.until(EC.presence_of_element_located(self.REMOVE_BACKPACK))
+
     def remove_backpack(self):
         self.click(self.REMOVE_BACKPACK)
 
     def add_bike_light(self):
         self.click(self.BIKE_LIGHT)
+        self.wait.until(EC.presence_of_element_located(self.REMOVE_BIKE_LIGHT))
 
     def cart_count(self):
         badges = self.driver.find_elements(*self.BADGE)
         return int(badges[0].text) if badges else 0
 
     def open_cart(self):
-        self.click(self.CART)        
+        self.click(self.CART)
+        self.wait.until(EC.url_contains("cart.html"))

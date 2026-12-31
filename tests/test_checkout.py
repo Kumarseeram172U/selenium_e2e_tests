@@ -53,7 +53,7 @@ def test_complete_e2e_flow(logged_in_driver):
     # assert products.cart_count()==2
     products.open_cart()
     cart =CartPage(logged_in_driver)
-    assert cart.item_count()==2
+    assert cart.item_count(expected_count=2)==2
     cart.checkout()
     checkout = ChcekoutPage(logged_in_driver)
     checkout.enter_details(**checkout_data)
