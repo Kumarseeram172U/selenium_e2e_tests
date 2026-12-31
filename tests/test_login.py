@@ -13,7 +13,7 @@ def test_valid_login(driver):
     logger.info("Starting Valid Login Test")
     login.login(username,password)
     assert login.is_login_successful()
-    logger.info("Valid Login Test Passed")
+    logger.info("Valid Login Test Sucessful")
 
 def test_invalid_login(driver):
     credentials = data['invalid_login']
